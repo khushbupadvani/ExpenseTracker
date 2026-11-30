@@ -24,7 +24,7 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
-.form-box.drak{
+.form-box.dark{
     background-color: #374151;
 }
 
@@ -36,8 +36,8 @@
     color: #333;
 }
 
-.form-box.drak h1,
-.form-box.drak label{
+.form-box.dark h1,
+.form-box.dark label{
     color: #ffffff;
 }
 
@@ -60,8 +60,8 @@
     box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);    
 }
 
-.form-box.drak input,
-.form-box.drak select{
+.form-box.dark input,
+.form-box.dark select{
     background-color: #4b5563;
     color: #ffffff;
     border-color: #6b7280;

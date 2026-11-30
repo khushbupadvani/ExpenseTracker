@@ -183,4 +183,21 @@
     color: #e74c3c;
 }
 
+.ExpenseList.dark .list-help,
+.ExpenseList.dark .expense-total td,
+.ExpenseList.dark .no-data{
+    color: #d1d5db;
+}
+
+.ExpenseList.dark .expense-total td{
+    background-color: #374151;
+}
+
+.ExpenseList.dark select,
+.ExpenseList.dark input{
+    background-color: #1f2937;
+    color: #ffffff;
+    border-color: #64748b;
+}
+
 

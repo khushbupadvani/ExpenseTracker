@@ -3,3 +3,19 @@
   padding:0;
   box-sizing: border-box;
 }
+
+html,
+body,
+#root{
+  min-height: 100%;
+}
+
+body{
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f8;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-theme="dark"] body{
+  background: #111827;
+}

@@ -5,6 +5,9 @@
     box-sizing: border-box;
     background-color: #f4f6f8;
     color: #2b2a2a;
+
+    min-height: calc(100vh - 70px);
+    padding-top: 1px;
 }
 
 .expense-items.dark{
@@ -153,3 +156,33 @@
     color: #2b2a2a;
     font-weight: 600;
 }
+
+.expense-items-page{
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    padding: 40px 4% 60px;
+    background: #f4f6f8;
+    color: #2b2a2a;
+}
+
+.expense-items-page.dark{
+    background: #1f2937;
+    color: #ffffff;
+}
+
+.expense-items-page.dark .iteams-header h1,
+.expense-items-page.dark .iteams-header span,
+.expense-items-page.dark .pagination span,
+.expense-items-page.dark .item-card h2,
+.expense-items-page.dark .item-card p{
+    color: #ffffff;
+}
+
+.expense-items-page.dark .item-card{
+    background: #374151;
+    border-color: #4b5563;
+}
+
+
+
+

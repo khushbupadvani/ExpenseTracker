@@ -11,20 +11,17 @@ import ExpenseItemPage from "./pages/ExpenseItemPage";
 function App(){
   const router=createBrowserRouter([
     {path:"/",element: (<PrivateRoutes><Layout /></PrivateRoutes>),
-      children:[{path:'/',element:<Homepage/>},
+      children:[
+        {path:'/',element:<Homepage/>},
         {path:'/add-expense',element:<AddExpensepages/>},
         {path:'/expense-items',element:<ExpenseItemPage/>},
         {path:'/expenseDetails/:id',element:<ExpenseDetails/>}
       ],
     },
-  {path: "/Login",element: <LoginPage /> },
+    {path: "/login",element: <LoginPage />},
   ]);
 
-  return(
-    <>
-    <RouterProvider router={router}/>
-    </>
-  );
+  return <RouterProvider router={router}/>;
 }
 
 export default App;

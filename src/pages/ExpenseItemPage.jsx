@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import "../styles/ExpenseItemPage.css";
+import { useTheme } from "../context/ThemeContext";
 
 const API_URL = "https://dummyjson.com/products";
 const ITEMS_PER_PAGE = 6;
 
 function ExpenseItemPage() {
+    const { theme } = useTheme();
     const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(null);
+    const [loading, setLoading] = useState(true);
     const [currentPage, setCurrentPage] = useState(1);
 
     const fetchProducts = async () => {
@@ -27,15 +29,13 @@ function ExpenseItemPage() {
     };
 
     useEffect(() => {
-        //eslint-disable-next-line react-hooks/set-state-in-effect
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         fetchProducts();
     }, []);
 
     const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
-    console.log(totalPages);
 
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    console.log(startIndex);
 
     const visibleProducts = products.slice(
         startIndex,
@@ -43,13 +43,14 @@ function ExpenseItemPage() {
     );
 
     return (
+        <div className={`expense-items-page ${theme}`}>
         <main className="expense-item">
             <header className="iteams-header">
-                <h1>expense-items</h1>
-                <span>Browser item and their prices from the API.</span>
+                <h1>Expense Items</h1>
+                <span>Browse items and their prices from the API.</span>
             </header>
 
-            {loading && <p className="items-message">Login items...</p>}
+            {loading && <p className="items-message">Loading items...</p>}
 
             {!loading && (
                 <section className="iteams-grid">
@@ -70,13 +71,13 @@ function ExpenseItemPage() {
         <div className="pagination">
             <button 
               type="button"
-              onClick={() => setCurrentPage((page) => page - 1 )}
+              onClick={() => setCurrentPage((page) => page - 1)}
               disabled={currentPage === 1}
             >
-                previous
+                Previous
             </button>
             <span>
-                page {currentPage} of {totalPages}
+                Page {currentPage} of {totalPages}
             </span>
             <button 
               type="button"
@@ -88,6 +89,7 @@ function ExpenseItemPage() {
         </div>
         )}
         </main>
+        </div>
     );
 }
 

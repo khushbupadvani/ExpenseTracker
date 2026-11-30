@@ -6,6 +6,14 @@
     font-family: "Segoe UI", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+.expense-details.dark{
+    min-height: calc(100vh - 70px);
+    max-width: none;
+    margin: 0;
+    padding: 50px 15px;
+    background: #1f2937;
+}
+
 /* Title */
 .expense-details h1{
     text-align: center;
@@ -13,6 +21,12 @@
     color: #2B2A2A;
     font-size: 28px;
     font-weight: 600;
+}
+
+.expense-details.dark h1,
+.expense-details.dark strong,
+.expense-details.dark span{
+    color: #ffffff;
 }
 
 /* Card */
@@ -24,6 +38,13 @@
     border-left: 6px solid #5A7ACD;
 }
 
+.expense-details.dark .details-card{
+    max-width: 700px;
+    margin: auto;
+    background: #374151;
+    border-left-color: #feb05d;
+}
+
 /* Details rows*/
 .details-card p{
     display: flex;
@@ -33,6 +54,10 @@
     margin: 0;
     border-bottom: 1px solid #eaeaeaea;
     color: #333;
+}
+
+.expense-details.dark .details-card p{
+    border-bottom-color: #4b5563;
 }
 
 .details-card p:last-child{

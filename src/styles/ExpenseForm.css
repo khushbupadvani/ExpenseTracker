@@ -86,3 +86,90 @@
 .validation{
     color: red;
 }
+
+
+
+
+
+
+
+/* Table Light Mode */
+
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    color: #2b2a2a;
+}
+
+.expense-table th {
+    background: #243b55;
+    color: white;
+    padding: 14px;
+}
+
+.expense-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Table Dark Mode */
+
+.expense-table.dark {
+    background: #374151;
+    color: white;
+}
+
+.expense-table.dark th {
+    background: #111827;
+    color: white;
+}
+
+.expense-table.dark td {
+    border-bottom: 1px solid #64748b;
+}
+
+/* Dark Mode Hover */
+
+.expense-table.dark tr:hover {
+    background: #475569;
+}
+
+/* Light Mode Hover */
+
+.expense-table tr:hover {
+    background: #eaf0f6;
+}
+
+
+/* Dark Mode - Expense Form */
+
+.expenseform.dark {
+    background-color: #374151;
+    color: white;
+}
+
+.expenseform.dark h1 {
+    color: white;
+}
+
+.expenseform.dark label {
+    color: white;
+}
+
+.expenseform.dark input,
+.expenseform.dark select {
+    background-color: #1f2937;
+    color: white;
+    border: 1px solid #64748b;
+}
+
+.expenseform.dark input::placeholder {
+    color: #cbd5e1;
+}
+
+.expenseform.dark input:focus,
+.expenseform.dark select:focus {
+    border-color: #FEB05D;
+    box-shadow: 0 0 0 2px rgba(254, 176, 93, 0.2);
+}

@@ -4,6 +4,7 @@ import ConformationModel from './ConformationModel';
 import EditModel from './EditModel';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { toast } from 'react-toastify';
 
 export default function ExpenseList() {
     const { theme } = useTheme();
@@ -24,22 +25,13 @@ export default function ExpenseList() {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         loadExpenses();
     }, []);
-    const totalAmount = expenses.reduce(
-        (sum, item) => sum + Number(item.amount),
-        0
-    );
 
-    // Delete expense
+    const totalAmount = expenses.reduce((sum, item) => sum + Number(item.amount), 0);
+
     const handleDelete = (id) => {
-        const updateExpenses = expenses.filter(
-            (item) => item.id !== id
-        );
-
-        localStorage.setItem(
-            "expenses",
-            JSON.stringify(updateExpenses)
-        );
-
+        const updateExpenses = expenses.filter((item) => item.id !== id);
+        localStorage.setItem("expenses", JSON.stringify(updateExpenses));
+        toast.success("Expense added successfully!");
         setExpenses(updateExpenses);
         setDeleteExpense(null);
     };
@@ -48,25 +40,16 @@ export default function ExpenseList() {
         setEditId(id);
         setOpenModel(true);
     };
-    // Read more handler
+
     const handleReadMore = (id) => {
         navigate(`/expenseDetails/${id}`);
     };
-    // Filtered expenses
+
     const FilteredExpenses = expenses.filter((item) => {
         const matchesCategory = filter === 'all' || item.category === filter;
         const matchesSearch = item.description.toLowerCase().includes(searchTerm.toLowerCase());
         return matchesCategory && matchesSearch;
     });
-
-    // Handlers
-    const handleFilterChange = (e) => {
-        setFilter(e.target.value);
-    };
-
-    const handleSearchChange = (e) => {
-        setSearchTerm(e.target.value);
-    };
 
     return (
         <>
@@ -74,13 +57,11 @@ export default function ExpenseList() {
                 <div className='list-search'>
                     <div>
                         <h1>Your expenses</h1>
-                        <p className="list-help">
-                            Search,edit, or remove an expense below.
-                        </p>
+                        <p className="list-help">Search, edit, or remove an expense below.</p>
                     </div>
 
                     <div>
-                        <select value={filter} onChange={handleFilterChange}>
+                        <select value={filter} onChange={(event) => setFilter(event.target.value)}>
                             <option value="all">All categories</option>
                             <option value="food">Food</option>
                             <option value="shopping">Shopping</option>
@@ -94,7 +75,7 @@ export default function ExpenseList() {
                             type="search"
                             placeholder="Search expenses..."
                             value={searchTerm}
-                            onChange={handleSearchChange}
+                            onChange={(event) => setSearchTerm(event.target.value)}
                         />
                     </div>
                 </div>
@@ -111,7 +92,6 @@ export default function ExpenseList() {
                     </thead>
 
                     <tbody>
-
                         {FilteredExpenses.length > 0 ? (FilteredExpenses.map((expense) => (
                             <tr key={expense.id}>
                                 <td>{expense.amount}</td>
@@ -119,42 +99,36 @@ export default function ExpenseList() {
                                 <td>{expense.date}</td>
                                 <td>{expense.category}</td>
                                 <td className="table-actions">
-                                    <button className="btn-delete"
-                                        onClick={() => setDeleteExpense(expense)}>Delete</button>
-                                    <button className="btn-edit"
-                                        onClick={() => editHandler(expense.id)}>Edit</button>
-                                    <button className="btn-readmore"
-                                     onClick={() => handleReadMore(expense.id)}
-                                     >
-                                        Read More
-                                    </button>
+                                    <button className="btn-delete" onClick={() => setDeleteExpense(expense)}>Delete</button>
+                                    <button className="btn-edit" onClick={() => editHandler(expense.id)}>Edit</button>
+                                    <button className="btn-readmore" onClick={() => handleReadMore(expense.id)}>Read More</button>
+
                                 </td>
                             </tr>
                         ))) : (
-                            <>
-                                <tr>
-                                    <td colspan="7" className="no-data">No Expenses Found</td>
-                                </tr>
-                            </>
+                            <tr>
+                                <td colSpan="5" className="no-data">No Expenses Found</td>
+                            </tr>
                         )}
 
                         <tr className="expense-total">
-                            <td colspan="7">TOtal: {totalAmount}</td>
+                            <td colSpan="5">Total: {totalAmount}</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            {/* Delete Confirmation Model */}
+
             {deleteExpense !== null && (
                 <ConformationModel
                     title="Delete Expense"
-                    message={"Are you sure you want to delete this expense "}
+                    message="Are you sure you want to delete this expense?"
                     confirmText="Delete"
-                    confirmText="Cancel"
+                    cancelText="Cancel"
                     onCancel={() => setDeleteExpense(null)}
                     onConfirm={() => handleDelete(deleteExpense.id)}
                 />
             )}
+
             {openModel && editId !== null && (
                 <EditModel
                    editId={editId}

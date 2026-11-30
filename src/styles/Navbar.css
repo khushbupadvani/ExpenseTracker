@@ -4,6 +4,11 @@
     width: 100%;
 }
 
+.main-container.dark{
+    background-color: #111827;
+    border-bottom: 1px solid #374151;
+}
+
 /*Navbar layout*/
 .nav-container{
     width: 1000px;

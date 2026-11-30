@@ -3,9 +3,12 @@ import "../styles/LoginPage.css";
 import { useState } from "react";
 import { FaWallet } from "react-icons/fa";
 import logo from "../assets/image.png";
+import { useTheme } from "../context/ThemeContext";
+import { toast } from "react-toastify";
 
 function LoginPage() {
     const navigate = useNavigate();
+    const { theme } = useTheme();
 
     const [formData, setFormData] = useState({
         name: "",
@@ -15,7 +18,7 @@ function LoginPage() {
     const [errors, setErrors] = useState({});
 
     const handleChange = (e) => {
-        const { name, value } =e.target;
+        const { name, value } = e.target;
         setFormData((prev) => ({
             ...prev,
             [name]: value,
@@ -45,11 +48,12 @@ const handleSubmit = (e) => {
     }
 
     localStorage.setItem("user", JSON.stringify(formData));
+    toast.success("Expense added successfully!");
     navigate("/");
 };
 
 return(
-    <div className="login-page">
+    <div className={`login-page ${theme}`}>
         {/* LEFT SECTION */ }
         <div className="login-left">
             <img src={logo} alt="Logo" />
@@ -76,9 +80,10 @@ return(
                       onChange={handleChange}
                     />
                     {errors.name && <p className="validation">{errors.name}</p>}
-                      <label>Name</label>
+
+                    <label>Email</label>
                     <input 
-                      type="text"
+                      type="email"
                       name="email"
                       placeholder="Enter email"
                       value={formData.email}
@@ -91,7 +96,7 @@ return(
                     <input 
                       type="password"
                       name="password"
-                      placeholder="password"
+                      placeholder="Password"
                       value={formData.password}
                       onChange={handleChange}
                     />
