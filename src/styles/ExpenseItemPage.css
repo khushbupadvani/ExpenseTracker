@@ -26,8 +26,16 @@
 }
 
 .iteams-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
     margin-bottom: 30px;
-    text-align: center;
+    text-align: left;
+}
+
+.items-heading{
+    min-width: 0;
 }
 
 .iteams-header p{
@@ -39,14 +47,54 @@
 }
 
 .iteams-header h1{
+    margin: 0;
     color: #2b2a2a;
-    font-size: 34px;
+    font-size: clamp(28px, 4vw, 34px);
 }
 
 .expense-items.dark .iteams-header h1,
 .expense-items.dark .iteams-header span,
 .expense-items.dark .pagination span{
     color: #ffffff;
+}
+
+.add-item-button{
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #5a7acd;
+    box-shadow: 0 5px 14px rgba(90, 122, 205, 0.22);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.add-item-button:hover{
+    transform: translateY(-1px);
+    background: #4969b8;
+    box-shadow: 0 7px 18px rgba(90, 122, 205, 0.3);
+}
+
+.iteams-header .add-item-button span{
+    display: inline;
+    margin: 0;
+    color: inherit;
+}
+
+.add-item-button:focus-visible,
+.add-item-form:focus-visible,
+.item-form-actions button:focus-visible{
+    outline: 3px solid rgba(90, 122, 205, 0.35);
+    outline-offset: 3px;
 }
 
 .iteams-header span{
@@ -183,6 +231,27 @@
     border-color: #4b5563;
 }
 
+.items-form-overlay{
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    overflow-y: auto;
+    background: rgba(25, 34, 50, 0.56);
+    backdrop-filter: blur(4px);
+}
+
+.item-form-dialog{
+    width: min(100%, 520px);
+    padding: 30px;
+    border: 1px solid #e8ebf2;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(20, 32, 54, 0.24);
+    color: #2b2a2a;
+}
 
 
 
