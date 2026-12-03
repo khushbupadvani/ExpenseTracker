@@ -481,3 +481,12 @@
     }
 }
 
+.item-form .item-form-error{
+    margin-top: -6px;
+    color: #d80000;
+    font-size: 12px;
+}
+
+.item-form [aria-invalid="true"]{
+    border-color: #d80000;
+}
